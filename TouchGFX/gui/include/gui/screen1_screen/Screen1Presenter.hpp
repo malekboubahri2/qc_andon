@@ -27,6 +27,10 @@ public:
 
     virtual ~Screen1Presenter() {}
 
+    // ── ModelListener ─────────────────────────────────────────────────────────
+    virtual void notifyBoardUpdated(const BoardSnapshot& snapshot);
+    virtual void notifyStateChanged(ScreenState state);
+
 private:
     Screen1Presenter();
 

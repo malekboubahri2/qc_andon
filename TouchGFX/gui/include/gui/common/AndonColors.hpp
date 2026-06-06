@@ -5,15 +5,15 @@
 #include <gui/common/BoardTypes.hpp>
 
 /**
- * Brand-aligned palette for the andon board and the severity colour mapping.
+ * PMP brand palette for the andon board — the single source is the dashboard's
+ * docs/dashboard/visual_identity.md ("industrial luxury": deep teal + scarce
+ * gold on a warm cream background). Tokens here mirror those exactly.
  *
- * Charter: light-cream background (the PMP logo background), PMP teal for text
- * and labels, gold accent. Severity colours are tuned to read clearly from a
- * distance while still sitting in the same warm family as the brand — a
- * teal-leaning green, a warm amber, and a soft brick red, plus a neutral taupe
- * for "no data yet".
+ * Severity maps to the muted semantic colours (success/warning/danger) — no
+ * fire-engine reds, no alarm yellows — with a neutral ink-muted grey for
+ * "no data yet". Tile tints are soft washes of those colours over white.
  *
- * Colours are applied in code (the TouchGFX Designer only sets static colours):
+ * Colours are applied in code (the Designer only sets static colours):
  * Box::setColor, TextArea::setColor, the Circle painter, etc.
  */
 namespace AndonColors
@@ -21,26 +21,30 @@ namespace AndonColors
 using touchgfx::colortype;
 using touchgfx::Color;
 
-// ── Brand ────────────────────────────────────────────────────────────────────
-inline colortype ink()      { return Color::getColorFromRGB(0x1A, 0x55, 0x60); } // PMP teal — headings/labels
-inline colortype inkMuted() { return Color::getColorFromRGB(0x7C, 0x86, 0x83); } // muted teal-grey — secondary text
-inline colortype cream()    { return Color::getColorFromRGB(0xF6, 0xEE, 0xE1); } // background
-inline colortype creamSub() { return Color::getColorFromRGB(0xEA, 0xDD, 0xCB); } // bar tracks / dividers
-inline colortype accent()   { return Color::getColorFromRGB(0xD4, 0xB7, 0x65); } // gold
+// ── Brand / surfaces / text (visual_identity.md tokens) ──────────────────────
+inline colortype brand()     { return Color::getColorFromRGB(0x1A, 0x55, 0x60); } // brand / ink-heading
+inline colortype brandDark() { return Color::getColorFromRGB(0x13, 0x43, 0x49); }
+inline colortype accent()    { return Color::getColorFromRGB(0xD4, 0xB7, 0x65); } // gold (scarce)
+inline colortype cream()     { return Color::getColorFromRGB(0xFA, 0xEE, 0xE3); } // page background
+inline colortype creamSub()  { return Color::getColorFromRGB(0xF5, 0xE8, 0xDC); } // tracks / dividers / neutral tint
+inline colortype ink()       { return Color::getColorFromRGB(0x1A, 0x55, 0x60); } // headings/labels = brand teal
+inline colortype inkBody()   { return Color::getColorFromRGB(0x2D, 0x2D, 0x2D); } // body text
+inline colortype inkMuted()  { return Color::getColorFromRGB(0x6B, 0x6B, 0x6B); } // captions / timestamps
+inline colortype info()      { return Color::getColorFromRGB(0x3E, 0x7B, 0x86); } // informational (e.g. connecting)
 
 // ── Severity foreground (value text, bar fill, connection dot) ───────────────
-inline colortype good()     { return Color::getColorFromRGB(0x2F, 0x9E, 0x6B); }
-inline colortype moderate() { return Color::getColorFromRGB(0xE0, 0x8A, 0x1E); }
-inline colortype critical() { return Color::getColorFromRGB(0xC2, 0x3B, 0x33); }
-inline colortype unknown()  { return Color::getColorFromRGB(0xA9, 0x9F, 0x8E); }
+inline colortype good()     { return Color::getColorFromRGB(0x2E, 0x7D, 0x5B); } // success
+inline colortype moderate() { return Color::getColorFromRGB(0xC8, 0x92, 0x38); } // warning
+inline colortype critical() { return Color::getColorFromRGB(0xB8, 0x45, 0x45); } // danger
+inline colortype unknown()  { return Color::getColorFromRGB(0x6B, 0x6B, 0x6B); } // ink-muted (neutral)
 
-// ── Severity tile tint (soft background behind a product tile) ───────────────
-inline colortype goodBg()     { return Color::getColorFromRGB(0xE2, 0xF0, 0xE8); }
-inline colortype moderateBg() { return Color::getColorFromRGB(0xF7, 0xEB, 0xD3); }
-inline colortype criticalBg() { return Color::getColorFromRGB(0xF6, 0xE0, 0xDC); }
-inline colortype unknownBg()  { return Color::getColorFromRGB(0xEC, 0xE5, 0xD8); }
+// ── Severity tile tint (soft wash of the semantic colour over white) ─────────
+inline colortype goodBg()     { return Color::getColorFromRGB(0xD9, 0xE8, 0xE2); }
+inline colortype moderateBg() { return Color::getColorFromRGB(0xF5, 0xEB, 0xDB); }
+inline colortype criticalBg() { return Color::getColorFromRGB(0xF2, 0xDE, 0xDE); }
+inline colortype unknownBg()  { return Color::getColorFromRGB(0xF5, 0xE8, 0xDC); } // cream-subtle
 
-/** Foreground colour for a severity (text / bar fill / dot). */
+/** Foreground colour for a severity (value text / bar fill / dot). */
 inline colortype severityFg(Severity s)
 {
     switch (s)

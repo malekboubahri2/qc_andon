@@ -1,5 +1,6 @@
 #include <gui/model/Model.hpp>
 #include <gui/model/ModelListener.hpp>
+#include <gui/model/ModelRef.hpp>
 #include <string.h>
 
 namespace
@@ -25,6 +26,9 @@ Model::Model()
     memset(&snapshot, 0, sizeof(snapshot));
     memset(&pendingSnapshot, 0, sizeof(pendingSnapshot));
     snapshot.valid = false;
+
+    // Let the network task reach this Model (see ModelRef / KpiClient).
+    ModelRef::set(this);
 }
 
 void Model::submitBoard(const BoardSnapshot& raw)

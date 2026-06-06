@@ -10,7 +10,7 @@
         <Translation Language="GB">Connexion au serveur…</Translation>
       </Text>
       <Text Id="__SingleUse_7JYS" Alignment="Left" TypographyId="Typography1">
-        <Translation Language="GB">&lt;value&gt;%</Translation>
+        <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
       <Text Id="__SingleUse_S6LB" Alignment="Left" TypographyId="Typography1">
         <Translation Language="GB">&lt;value&gt;</Translation>
@@ -19,10 +19,10 @@
         <Translation Language="GB">DÉFAUTS FRÉQUENTS</Translation>
       </Text>
       <Text Id="__SingleUse_06DN" Alignment="Center" TypographyId="Typography1">
-        <Translation Language="GB">&lt;value&gt; pcs</Translation>
+        <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
       <Text Id="__SingleUse_ZCA2" Alignment="Center" TypographyId="Typography1">
-        <Translation Language="GB">&lt;value&gt;%</Translation>
+        <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
       <Text Id="__SingleUse_SE14" Alignment="Center" TypographyId="Typography1">
         <Translation Language="GB">&lt;value&gt;</Translation>
@@ -31,7 +31,7 @@
         <Translation Language="GB">PRODUITS EN COURS</Translation>
       </Text>
       <Text Id="__SingleUse_XXL7" Alignment="Center" TypographyId="Typography1">
-        <Translation Language="GB">&lt;value&gt;&#10;&lt;value&gt;</Translation>
+        <Translation Language="GB">&lt;value&gt; pcs&#10;&lt;value&gt; NC</Translation>
       </Text>
       <Text Id="__SingleUse_4IS6" Alignment="Right" TypographyId="Typography1">
         <Translation Language="GB">&lt;value&gt;</Translation>
@@ -40,7 +40,7 @@
         <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
       <Text Id="__SingleUse_9D35" Alignment="Left" TypographyId="Default">
-        <Translation Language="GB">&lt;value&gt;%</Translation>
+        <Translation Language="GB">&lt;value&gt;</Translation>
       </Text>
       <Text Id="__SingleUse_GSYZ" Alignment="Left" TypographyId="Typography1">
         <Translation Language="GB">Taux NC</Translation>

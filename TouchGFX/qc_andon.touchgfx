@@ -1,0 +1,479 @@
+{
+  "Application": {
+    "Screens": [
+      {
+        "Name": "Screen1",
+        "CanvasBufferSize": 7200,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "screenBg",
+            "Width": 480,
+            "Height": 272,
+            "LockPosition": true,
+            "RelativeFilename": "empty_bg8HOR.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tauxNcLabel",
+            "X": 107,
+            "Y": 17,
+            "Width": 46,
+            "Height": 16,
+            "TextId": "__SingleUse_GSYZ",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tauxNcValue",
+            "X": 130,
+            "Y": 39,
+            "Width": 22,
+            "Height": 20,
+            "TextId": "__SingleUse_9D35",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Circle",
+            "Name": "connDot",
+            "X": 417,
+            "Y": -17,
+            "Width": 80,
+            "Height": 80,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "CenterX": 40.0,
+            "CenterY": 40.0,
+            "Radius": 7.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "updatedAgo",
+            "X": 348,
+            "Y": 17,
+            "Width": 98,
+            "Height": 13,
+            "TextId": "__SingleUse_AQIX",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "clock",
+            "X": 348,
+            "Y": 40,
+            "Width": 98,
+            "Height": 13,
+            "TextId": "__SingleUse_4IS6",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "partsCount",
+            "X": 41,
+            "Y": 26,
+            "Width": 3,
+            "Height": 32,
+            "TextId": "__SingleUse_XXL7",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {},
+            "Wildcard2": {}
+          },
+          {
+            "Type": "Container",
+            "Name": "bodyArea",
+            "Y": 69,
+            "Width": 480,
+            "Height": 203,
+            "Components": [
+              {
+                "Type": "CustomContainerInstance",
+                "Name": "panelProducts1",
+                "Y": 8,
+                "Width": 480,
+                "Height": 195,
+                "CustomContainerDefinitionName": "panelProducts"
+              },
+              {
+                "Type": "CustomContainerInstance",
+                "Name": "panelDefects1",
+                "Y": 10,
+                "Width": 480,
+                "Height": 193,
+                "CustomContainerDefinitionName": "panelDefects"
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "loadingOverlay",
+            "Width": 480,
+            "Height": 272,
+            "Components": [
+              {
+                "Type": "TextArea",
+                "Name": "loadingText",
+                "X": 174,
+                "Y": 234,
+                "Width": 133,
+                "Height": 16,
+                "TextId": "__SingleUse_NWQL",
+                "TextRotation": "0",
+                "AutoSize": true
+              },
+              {
+                "Type": "Box",
+                "Name": "loadingPulse",
+                "Width": 480,
+                "Height": 272,
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Alpha": 0,
+                "Fadeable": true
+              }
+            ]
+          }
+        ],
+        "Interactions": []
+      }
+    ],
+    "CustomContainerDefinitions": [
+      {
+        "Name": "panelProducts",
+        "Y": 77,
+        "Width": 480,
+        "Height": 195,
+        "Components": [
+          {
+            "Type": "TextArea",
+            "Name": "productsTitle",
+            "X": 19,
+            "Y": 10,
+            "Width": 121,
+            "Height": 16,
+            "TextId": "__SingleUse_Y91O",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "productTile1",
+            "X": 10,
+            "Y": 34,
+            "Width": 107,
+            "Height": 148,
+            "CustomContainerDefinitionName": "ProductTile"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "productTile2",
+            "X": 127,
+            "Y": 34,
+            "Width": 107,
+            "Height": 148,
+            "CustomContainerDefinitionName": "ProductTile"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "productTile3",
+            "X": 247,
+            "Y": 34,
+            "Width": 107,
+            "Height": 148,
+            "CustomContainerDefinitionName": "ProductTile"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "productTile4",
+            "X": 364,
+            "Y": 34,
+            "Width": 107,
+            "Height": 148,
+            "CustomContainerDefinitionName": "ProductTile"
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "ProductTile",
+        "X": 6,
+        "Y": 89,
+        "Width": 107,
+        "Height": 148,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "tileBg",
+            "Width": 107,
+            "Height": 148,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileName",
+            "X": 51,
+            "Y": 12,
+            "Width": 5,
+            "Height": 13,
+            "TextId": "__SingleUse_SE14",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 20
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileNc",
+            "X": 50,
+            "Y": 41,
+            "Width": 7,
+            "Height": 16,
+            "TextId": "__SingleUse_ZCA2",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileParts",
+            "X": 43,
+            "Y": 74,
+            "Width": 21,
+            "Height": 16,
+            "TextId": "__SingleUse_06DN",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Box",
+            "Name": "tilePulse",
+            "Width": 107,
+            "Height": 148,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Alpha": 0,
+            "Fadeable": true
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "panelDefects",
+        "Y": 79,
+        "Width": 480,
+        "Height": 193,
+        "Components": [
+          {
+            "Type": "TextArea",
+            "Name": "defectsTitle",
+            "X": 18,
+            "Y": 11,
+            "Width": 124,
+            "Height": 16,
+            "TextId": "__SingleUse_L3IZ",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "defectBar1",
+            "X": 13,
+            "Y": 137,
+            "Width": 454,
+            "Height": 45,
+            "CustomContainerDefinitionName": "DefectBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "defectBar2",
+            "X": 13,
+            "Y": 76,
+            "Width": 454,
+            "Height": 45,
+            "CustomContainerDefinitionName": "DefectBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "defectBar3",
+            "X": 13,
+            "Y": 106,
+            "Width": 454,
+            "Height": 45,
+            "CustomContainerDefinitionName": "DefectBar"
+          },
+          {
+            "Type": "CustomContainerInstance",
+            "Name": "defectBar4",
+            "X": 13,
+            "Y": 44,
+            "Width": 454,
+            "Height": 45,
+            "CustomContainerDefinitionName": "DefectBar"
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "DefectBar",
+        "X": 13,
+        "Y": 114,
+        "Width": 454,
+        "Height": 45,
+        "Components": [
+          {
+            "Type": "TextArea",
+            "Name": "barLabel",
+            "X": 9,
+            "Y": 14,
+            "Width": 55,
+            "Height": 16,
+            "TextId": "__SingleUse_S6LB",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 28
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "barTrack",
+            "X": 96,
+            "Y": 14,
+            "Width": 313,
+            "Height": 16,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "barFill",
+            "X": 96,
+            "Y": 14,
+            "Width": 313,
+            "Height": 16,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "barPct",
+            "X": 422,
+            "Y": 14,
+            "Width": 7,
+            "Height": 16,
+            "TextId": "__SingleUse_7JYS",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Box",
+            "Name": "barPulse",
+            "Width": 454,
+            "Height": 45,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Alpha": 0,
+            "Fadeable": true
+          }
+        ],
+        "Interactions": []
+      }
+    ],
+    "Name": "qc_andon",
+    "Resolution": {
+      "Width": 480,
+      "Height": 272
+    },
+    "SelectedColorDepth": 24,
+    "StartupScreenName": "Screen1",
+    "SelectedStartupLanguage": "GB",
+    "TouchGfxPath": "../Middlewares/ST/touchgfx",
+    "UIPath": ".",
+    "AvailableColorDepths": [
+      24
+    ],
+    "AvailableLCDs": {
+      "24": "LCD24bpp"
+    },
+    "AvailableSections": [
+      "ExtFlashSection",
+      "IntFlashSection"
+    ],
+    "AvailableResolutions": [
+      {
+        "Width": 480,
+        "Height": 272
+      }
+    ],
+    "PhysicalButtons": [],
+    "FrameworkFeatures": {
+      "LCD24bpp": {
+        "Id": "LCD24bpp",
+        "IsEnabled": true
+      }
+    },
+    "GenerateAssetsCommand": "make -f simulator/gcc/Makefile assets -j8",
+    "PostGenerateCommand": "touchgfx update_project --project-file=simulator/msvs/Application.vcxproj",
+    "PostGenerateTargetCommand": "touchgfx update_project",
+    "CompileSimulatorCommand": "make -f simulator/gcc/Makefile -j8",
+    "RunSimulatorCommand": "build\\bin\\simulator.exe",
+    "CompileTargetCommandOverride": "make -f ../gcc/Makefile -j8",
+    "FlashTargetCommandOverride": "make -f ../gcc/Makefile flash",
+    "FlashTargetIntCommandOverride": "make -f ../gcc/Makefile intflash",
+    "LandscapeSkinX": 0,
+    "LandscapeSkinY": 0,
+    "PortraitSkinX": 0,
+    "PortraitSkinY": 0,
+    "DisplayOrientation": "Landscape",
+    "Family": "STM32H7",
+    "SubFamily": "STM32H7A3/7B3",
+    "Toolchain": "STM32CubeIDE",
+    "Platform": "m7",
+    "ProjectFile": "../STM32H7B3I-DK.ioc",
+    "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
+    "OptionalComponents": [],
+    "AdditionalFeatures": [
+      "CWRVector",
+      "VectorFonts",
+      "Video"
+    ]
+  },
+  "Version": "4.26.1",
+  "CreatedBy": "4.26.1"
+}

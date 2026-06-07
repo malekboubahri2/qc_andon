@@ -25,7 +25,9 @@ public:
 
     SceneController();
 
-    void init(touchgfx::Container* host);
+    // The host View must add() each scene's container to itself before
+    // registering it here (Screen isn't a Container, so the controller can't
+    // add them — it only positions / shows / hides).
     void addRotationScene(SceneBehavior* s, uint32_t dwellTicks);
     void setBootScene(SceneBehavior* s);
     void setAlertScene(SceneBehavior* s);
@@ -38,10 +40,8 @@ public:
 private:
     enum Mode { ModeBoot, ModeRotating, ModeAlert };
 
-    void addManaged(SceneBehavior* s, int16_t x, bool visible);
+    void park(SceneBehavior* s, int16_t x, bool visible);
     void beginSwitch(SceneBehavior* next);
-
-    touchgfx::Container* host;
 
     SceneBehavior* rotation[MAX_ROTATION];
     uint32_t       dwell[MAX_ROTATION];

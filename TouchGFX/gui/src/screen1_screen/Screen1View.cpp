@@ -76,7 +76,14 @@ void Screen1View::setupScreen()
     alerteScene.initialize();
     bootScene.initialize();
 
-    controller.init(this);
+    // Add the scene containers to the screen (the controller only positions
+    // and shows/hides them — Screen isn't a Container it could add to).
+    add(bootScene);
+    add(pulseScene);
+    add(produitsScene);
+    add(defautsScene);
+    add(alerteScene);
+
     controller.setBootScene(&bootScene);
     controller.addRotationScene(&pulseScene, DWELL_PULSE);
     controller.addRotationScene(&produitsScene, DWELL_PRODUITS);

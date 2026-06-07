@@ -8,8 +8,7 @@ const int TRANS_TICKS = 16;   // ~0.27 s slide
 }
 
 SceneController::SceneController()
-    : host(0),
-      rotationCount(0),
+    : rotationCount(0),
       rotIndex(0),
       bootScene(0),
       alertScene(0),
@@ -28,18 +27,12 @@ SceneController::SceneController()
     }
 }
 
-void SceneController::init(touchgfx::Container* h)
+void SceneController::park(SceneBehavior* s, int16_t x, bool visible)
 {
-    host = h;
-}
-
-void SceneController::addManaged(SceneBehavior* s, int16_t x, bool visible)
-{
-    if (s == 0 || host == 0)
+    if (s == 0)
     {
         return;
     }
-    host->add(s->sceneContainer());
     s->sceneContainer().moveTo(x, 0);
     s->sceneContainer().setVisible(visible);
 }
@@ -53,13 +46,13 @@ void SceneController::addRotationScene(SceneBehavior* s, uint32_t dwellTicks)
     rotation[rotationCount] = s;
     dwell[rotationCount] = dwellTicks;
     ++rotationCount;
-    addManaged(s, (int16_t)SCREEN_W, false); // parked off-screen, hidden
+    park(s, (int16_t)SCREEN_W, false); // off-screen, hidden
 }
 
 void SceneController::setBootScene(SceneBehavior* s)
 {
     bootScene = s;
-    addManaged(s, 0, true);   // boot is the first thing shown
+    park(s, 0, true);   // boot is the first thing shown
     currentScene = s;
     currentScene->onEnter();
 }
@@ -67,7 +60,7 @@ void SceneController::setBootScene(SceneBehavior* s)
 void SceneController::setAlertScene(SceneBehavior* s)
 {
     alertScene = s;
-    addManaged(s, (int16_t)SCREEN_W, false);
+    park(s, (int16_t)SCREEN_W, false);
 }
 
 void SceneController::beginSwitch(SceneBehavior* next)

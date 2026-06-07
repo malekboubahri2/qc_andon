@@ -1,6 +1,7 @@
 #include <gui/containers/PulseScene.hpp>
 #include <gui/common/AndonColors.hpp>
 #include <gui/common/AndonTheme.hpp>
+#include <gui/scenes/SceneUtil.hpp>
 #include <images/BitmapDatabase.hpp>
 
 namespace
@@ -56,7 +57,7 @@ void PulseScene::renderValue(int rateX10)
     }
     touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
                                 (int)(rateX10 / 10), (int)(rateX10 % 10));
-    valueText.invalidate();
+    SceneUtil::centerH(valueText, 240);
 
     int32_t span = (int32_t)(((int64_t)360 * rateX10) / FULLSCALE_X10);
     if (span > 360) { span = 360; }
@@ -108,7 +109,7 @@ void PulseScene::setBoard(const BoardSnapshot& s)
         touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, metaBuf1, 8);
         touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, metaBuf2, 8);
     }
-    meta.invalidate();
+    SceneUtil::centerH(meta, 240);
 
     applySeverity();
     displayX10 = targetX10;

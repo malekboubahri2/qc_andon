@@ -1,6 +1,7 @@
 #include <gui/containers/ProduitsScene.hpp>
 #include <gui/common/AndonColors.hpp>
 #include <gui/common/AndonTheme.hpp>
+#include <gui/scenes/SceneUtil.hpp>
 #include <images/BitmapDatabase.hpp>
 #include <string.h>
 
@@ -80,6 +81,9 @@ void ProduitsScene::renderCurrent()
         barFill.setColor(AndonColors::severityFg(Severity::Unknown));
         barFill.invalidate();
         barFill.setWidth(0);
+        SceneUtil::fitLeft(name);
+        SceneUtil::fitLeft(valueBig);
+        SceneUtil::fitLeft(parts);
         invalidate();
         renderDots();
         return;
@@ -92,7 +96,7 @@ void ProduitsScene::renderCurrent()
     const ProductInfo& p = products[subIndex];
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)p.name, nameBuf, ANDON_NAME_LEN);
-    name.invalidate();
+    SceneUtil::fitLeft(name);
 
     // Client isn't in the board payload yet — leave it blank for now.
     touchgfx::Unicode::fromUTF8((const uint8_t*)"", clientBuf, 24);
@@ -101,10 +105,10 @@ void ProduitsScene::renderCurrent()
     touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
                                 (int)(p.ncRateX10 / 10), (int)(p.ncRateX10 % 10));
     valueBig.setColor(AndonColors::severityFg(p.severity));
-    valueBig.invalidate();
+    SceneUtil::fitLeft(valueBig);
 
     touchgfx::Unicode::snprintf(partsBuf, 12, "%d pcs", (int)p.parts);
-    parts.invalidate();
+    SceneUtil::fitLeft(parts);
 
     int32_t rate = p.ncRateX10 < 0 ? 0 : p.ncRateX10;
     int16_t w = (int16_t)(((int32_t)BAR_MAX_W * rate) / FULLSCALE_X10);

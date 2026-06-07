@@ -1,6 +1,7 @@
 #include <gui/containers/DefautsScene.hpp>
 #include <gui/common/AndonColors.hpp>
 #include <gui/common/AndonTheme.hpp>
+#include <gui/scenes/SceneUtil.hpp>
 #include <images/BitmapDatabase.hpp>
 #include <stdio.h>
 
@@ -45,6 +46,10 @@ void DefautsScene::showEmpty()
     ringArc.setArc(0, 0);
     ratioBig.setColor(AndonColors::severityFg(sev));
     ringArcPainter.setColor(AndonColors::severityFg(sev));
+    SceneUtil::centerH(name, 240);
+    SceneUtil::centerH(ratioBig, 240);
+    SceneUtil::centerH(occ, 240);
+    SceneUtil::centerH(runnerUps, 240);
     invalidate();
 }
 
@@ -60,14 +65,14 @@ void DefautsScene::setBoard(const BoardSnapshot& s)
     sev = top.severity;
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)top.label, nameBuf, 28);
-    name.invalidate();
+    SceneUtil::centerH(name, 240);
 
     touchgfx::Unicode::snprintf(ratioBuf, 8, "%d %%", (int)(top.ratioX10 / 10));
     ratioBig.setColor(AndonColors::severityFg(sev));
-    ratioBig.invalidate();
+    SceneUtil::centerH(ratioBig, 240);
 
     touchgfx::Unicode::snprintf(occBuf, 20, "%d occurrences", (int)top.count);
-    occ.invalidate();
+    SceneUtil::centerH(occ, 240);
 
     // Runner-ups: "label 20%  ·  label 12%"
     char tmp[64];
@@ -85,7 +90,7 @@ void DefautsScene::setBoard(const BoardSnapshot& s)
         if (r > 0) { n += r; }
     }
     touchgfx::Unicode::fromUTF8((const uint8_t*)tmp, runnerBuf, 48);
-    runnerUps.invalidate();
+    SceneUtil::centerH(runnerUps, 240);
 
     // Ratio ring: full circle at 100% share.
     int32_t span = (int32_t)(((int64_t)360 * top.ratioX10) / 1000);

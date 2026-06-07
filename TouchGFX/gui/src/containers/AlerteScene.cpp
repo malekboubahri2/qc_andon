@@ -1,6 +1,7 @@
 #include <gui/containers/AlerteScene.hpp>
 #include <gui/common/AndonColors.hpp>
 #include <gui/common/AndonTheme.hpp>
+#include <gui/scenes/SceneUtil.hpp>
 #include <images/BitmapDatabase.hpp>
 
 namespace
@@ -53,7 +54,7 @@ void AlerteScene::setBoard(const BoardSnapshot& s)
     }
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)itemName, nameBuf, ANDON_NAME_LEN);
-    critName.invalidate();
+    SceneUtil::centerH(critName, 240);
 
     if (s.valid)
     {
@@ -64,7 +65,7 @@ void AlerteScene::setBoard(const BoardSnapshot& s)
     {
         touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, valueBuf, 8);
     }
-    critValue.invalidate();
+    SceneUtil::centerH(critValue, 240);
 }
 
 void AlerteScene::onEnter()

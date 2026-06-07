@@ -20,11 +20,15 @@
 #include "cmsis_os2.h"
 #define ESP01_DELAY_MS( ms )    osDelay( ( uint32_t )( ms ) )
 
-/* 3. Route the driver's logs to your logger. Here: plain printf, gated at
- *    INFO. Replace printf with your own sink (ITM, UART, RTT, …). Levels:
- *    ESP01_LOG_LEVEL_{NONE,ERROR,INFO,DEBUG,TRACE}. */
-#include <stdio.h>
-#define ESP01_LOG( level, ... ) ( ( void )( level ), ( void )printf( __VA_ARGS__ ) )
+/* 3. Route the driver's logs into the shared app_log (NET layer), so the ESP-01
+ *    transport shares one format and one set of controls with the rest of the
+ *    firmware. Driver ERROR maps to app ERROR, everything else to INFO. */
+#include "app_log.h"
+#define ESP01_LOG( level, ... )                                            \
+    app_log_emit( APP_LAYER_NET,                                           \
+                  ( ( level ) <= ESP01_LOG_LEVEL_ERROR ) ? APP_LOG_ERROR   \
+                                                         : APP_LOG_INFO,   \
+                  __VA_ARGS__ )
 #define ESP01_LOG_LEVEL         ESP01_LOG_LEVEL_INFO
 
 /* 4. Cortex-M7 D-cache maintenance for the DMA RX buffer is auto-detected from

@@ -2,6 +2,7 @@
 #include "kpi_config.h"
 #include "board_json.hpp"
 #include "esp01_transport.h"
+#include "app_log.h"
 
 #include <gui/model/Model.hpp>
 #include <gui/model/ModelRef.hpp>
@@ -125,6 +126,7 @@ bool login(void)
     int status = httpTxn(req, rlen, &body, &bodyLen);
     if (status != 200 || body == 0)
     {
+        LOG_WARN(APP_LAYER_KPI, "login failed (status %d)\n", status);
         return false;
     }
 
@@ -142,6 +144,8 @@ bool login(void)
     }
     token[i] = '\0';
     haveToken = (i > 0);
+    if (haveToken) { LOG_INFO(APP_LAYER_KPI, "logged in\n"); }
+    else           { LOG_WARN(APP_LAYER_KPI, "login response had no token\n"); }
     return haveToken;
 }
 
@@ -162,20 +166,26 @@ bool fetchBoard(void)
 
     if (status == 401)
     {
+        LOG_WARN(APP_LAYER_KPI, "board 401 - re-login\n");
         haveToken = false; // token expired/invalid — re-login next round
         return false;
     }
     if (status != 200 || body == 0)
     {
+        LOG_WARN(APP_LAYER_KPI, "board fetch failed (status %d)\n", status);
         return false;
     }
 
     BoardSnapshot snap;
     if (!board_json_parse(body, bodyLen, snap))
     {
+        LOG_ERR(APP_LAYER_KPI, "board json parse failed (%d bytes)\n", bodyLen);
         return false;
     }
     submitSnapshot(snap);
+    LOG_INFO(APP_LAYER_KPI, "board ok: nc=%d.%d%%, %d products, %d defects\n",
+             (int)(snap.ncRateX10 / 10), (int)(snap.ncRateX10 % 10),
+             (int)snap.productCount, (int)snap.defectCount);
     return true;
 }
 
@@ -183,17 +193,24 @@ void kpiThread(void* arg)
 {
     (void)arg;
 
+    LOG_INFO(APP_LAYER_KPI, "task started\n");
+
     while (ESP01_Init(&ctx, &KPI_ESP01_UART) != ESP01_SUCCESS)
     {
+        LOG_ERR(APP_LAYER_KPI, "ESP-01 init failed, retrying\n");
         signalLinkLost();
         osDelay(KPI_RETRY_MS);
     }
 
+    LOG_INFO(APP_LAYER_KPI, "joining wifi '%s'\n", KPI_WIFI_SSID);
     while (ESP01_WifiConnect(KPI_WIFI_SSID, KPI_WIFI_PASSWORD) != ESP01_SUCCESS)
     {
+        LOG_ERR(APP_LAYER_KPI, "wifi join failed, retrying\n");
         signalLinkLost();
         osDelay(KPI_RETRY_MS);
     }
+    LOG_INFO(APP_LAYER_KPI, "wifi up; polling %s:%d%s\n",
+             KPI_SERVER_HOST, (int)KPI_SERVER_PORT, KPI_BOARD_PATH);
 
     for (;;)
     {

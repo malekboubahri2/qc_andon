@@ -140,14 +140,20 @@ void Model::simulateTick()
     s.valid          = true;
     s.inspectedParts = 120 + base * 37;
     s.ncParts        = 8 + base * 9;
-    s.ncRateX10      = 40 + base * 45;            // 4.0% .. 17.5% (green->amber->red)
+    s.ncRateX10      = 35 + base * 16;            // 3.5% .. 8.3% (good/moderate)
 
     s.productCount = 4;
     for (int32_t i = 0; i < 4; ++i)
     {
         strncpy(s.products[i].name, prodNames[i], ANDON_NAME_LEN - 1);
         s.products[i].parts     = 60 - i * 12 + base * 5;
-        s.products[i].ncRateX10 = 30 + ((i + base) % 4) * 60;   // spread severities
+        s.products[i].ncRateX10 = 20 + ((i + base) % 3) * 28;   // 2.0% .. 7.6%
+    }
+    // Occasional critical spike (~every 5th update) so the Alerte scene shows
+    // without dominating the rotation.
+    if ((simStep % 5u) == 4u)
+    {
+        s.products[1].ncRateX10 = 145;            // 14.5% -> Critical
     }
 
     int32_t total = 0;

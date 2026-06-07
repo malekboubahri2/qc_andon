@@ -53,7 +53,6 @@ void AlerteScene::setBoard(const BoardSnapshot& s)
     }
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)itemName, nameBuf, ANDON_NAME_LEN);
-    critName.resizeToCurrentText();
     critName.invalidate();
 
     if (s.valid)

@@ -56,7 +56,6 @@ void PulseScene::renderValue(int rateX10)
     }
     touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
                                 (int)(rateX10 / 10), (int)(rateX10 % 10));
-    valueText.resizeToCurrentText();
     valueText.invalidate();
 
     int32_t span = (int32_t)(((int64_t)360 * rateX10) / FULLSCALE_X10);

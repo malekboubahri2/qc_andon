@@ -45,7 +45,6 @@ void DefautsScene::showEmpty()
     ringArc.setArc(0, 0);
     ratioBig.setColor(AndonColors::severityFg(sev));
     ringArcPainter.setColor(AndonColors::severityFg(sev));
-    name.resizeToCurrentText();
     invalidate();
 }
 
@@ -61,7 +60,6 @@ void DefautsScene::setBoard(const BoardSnapshot& s)
     sev = top.severity;
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)top.label, nameBuf, 28);
-    name.resizeToCurrentText();
     name.invalidate();
 
     touchgfx::Unicode::snprintf(ratioBuf, 8, "%d %%", (int)(top.ratioX10 / 10));

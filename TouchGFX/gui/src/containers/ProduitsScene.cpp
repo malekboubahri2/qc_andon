@@ -80,7 +80,6 @@ void ProduitsScene::renderCurrent()
         barFill.setColor(AndonColors::severityFg(Severity::Unknown));
         barFill.invalidate();
         barFill.setWidth(0);
-        name.resizeToCurrentText();
         invalidate();
         renderDots();
         return;
@@ -93,7 +92,6 @@ void ProduitsScene::renderCurrent()
     const ProductInfo& p = products[subIndex];
 
     touchgfx::Unicode::fromUTF8((const uint8_t*)p.name, nameBuf, ANDON_NAME_LEN);
-    name.resizeToCurrentText();
     name.invalidate();
 
     // Client isn't in the board payload yet — leave it blank for now.

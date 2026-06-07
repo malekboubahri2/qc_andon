@@ -1,10 +1,10 @@
 #include <gui/scenes/SceneController.hpp>
-#include <gui/scenes/AbstractScene.hpp>
+#include <gui/scenes/SceneBehavior.hpp>
 
 namespace
 {
-const int   SCREEN_W    = 480;
-const int   TRANS_TICKS = 16;   // ~0.27 s slide
+const int SCREEN_W    = 480;
+const int TRANS_TICKS = 16;   // ~0.27 s slide
 }
 
 SceneController::SceneController()
@@ -33,19 +33,18 @@ void SceneController::init(touchgfx::Container* h)
     host = h;
 }
 
-void SceneController::addManaged(AbstractScene* s, int16_t x, bool visible)
+void SceneController::addManaged(SceneBehavior* s, int16_t x, bool visible)
 {
     if (s == 0 || host == 0)
     {
         return;
     }
-    s->init();
-    host->add(*s);
-    s->moveTo(x, 0);
-    s->setVisible(visible);
+    host->add(s->sceneContainer());
+    s->sceneContainer().moveTo(x, 0);
+    s->sceneContainer().setVisible(visible);
 }
 
-void SceneController::addRotationScene(AbstractScene* s, uint32_t dwellTicks)
+void SceneController::addRotationScene(SceneBehavior* s, uint32_t dwellTicks)
 {
     if (rotationCount >= MAX_ROTATION)
     {
@@ -57,7 +56,7 @@ void SceneController::addRotationScene(AbstractScene* s, uint32_t dwellTicks)
     addManaged(s, (int16_t)SCREEN_W, false); // parked off-screen, hidden
 }
 
-void SceneController::setBootScene(AbstractScene* s)
+void SceneController::setBootScene(SceneBehavior* s)
 {
     bootScene = s;
     addManaged(s, 0, true);   // boot is the first thing shown
@@ -65,21 +64,21 @@ void SceneController::setBootScene(AbstractScene* s)
     currentScene->onEnter();
 }
 
-void SceneController::setAlertScene(AbstractScene* s)
+void SceneController::setAlertScene(SceneBehavior* s)
 {
     alertScene = s;
     addManaged(s, (int16_t)SCREEN_W, false);
 }
 
-void SceneController::beginSwitch(AbstractScene* next)
+void SceneController::beginSwitch(SceneBehavior* next)
 {
     if (next == 0 || next == currentScene || transitioning)
     {
         return;
     }
     incomingScene = next;
-    incomingScene->moveTo((int16_t)SCREEN_W, 0);
-    incomingScene->setVisible(true);
+    incomingScene->sceneContainer().moveTo((int16_t)SCREEN_W, 0);
+    incomingScene->sceneContainer().setVisible(true);
     incomingScene->onEnter();
     transitioning = true;
     transTick = 0;
@@ -152,21 +151,21 @@ void SceneController::tick()
     {
         ++transTick;
         int16_t off = (int16_t)((SCREEN_W * transTick) / TRANS_TICKS);
-        if (currentScene)  { currentScene->moveTo((int16_t)(-off), 0); }
-        if (incomingScene) { incomingScene->moveTo((int16_t)(SCREEN_W - off), 0); }
+        if (currentScene)  { currentScene->sceneContainer().moveTo((int16_t)(-off), 0); }
+        if (incomingScene) { incomingScene->sceneContainer().moveTo((int16_t)(SCREEN_W - off), 0); }
 
         if (transTick >= TRANS_TICKS)
         {
             if (currentScene)
             {
                 currentScene->onExit();
-                currentScene->setVisible(false);
-                currentScene->moveTo((int16_t)SCREEN_W, 0);
+                currentScene->sceneContainer().setVisible(false);
+                currentScene->sceneContainer().moveTo((int16_t)SCREEN_W, 0);
             }
             currentScene = incomingScene;
             incomingScene = 0;
             transitioning = false;
-            if (currentScene) { currentScene->moveTo(0, 0); }
+            if (currentScene) { currentScene->sceneContainer().moveTo(0, 0); }
         }
         return;
     }

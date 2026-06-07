@@ -590,9 +590,29 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/target/generated/tgfx_jpeg_utils.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/gui/AndonTheme.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/common/AndonTheme.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/gui/FrontendApplication.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/common/FrontendApplication.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/AlerteScene.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/AlerteScene.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/BootScene.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/BootScene.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/DefautsScene.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/DefautsScene.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/gui/DefectBar.cpp</name>
@@ -603,6 +623,16 @@
 			<name>Application/User/gui/ProductTile.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/ProductTile.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ProduitsScene.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/ProduitsScene.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/PulseScene.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/containers/PulseScene.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/gui/panelDefects.cpp</name>
@@ -618,6 +648,16 @@
 			<name>Application/User/gui/Model.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/model/Model.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/ModelRef.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/model/ModelRef.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/SceneController.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/gui/src/scenes/SceneController.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/gui/Screen1Presenter.cpp</name>
@@ -665,6 +705,36 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_candarab_13_4bpp_4.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/Font_segoeui_15_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_segoeui_15_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Font_segoeui_20_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_segoeui_20_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Font_segoeui_20_4bpp_4.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_segoeui_20_4bpp_4.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Font_segoeuib_35_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_segoeuib_35_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Font_segoeuib_80_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_segoeuib_80_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Font_seguisb_22_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_seguisb_22_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/Font_verdana_10_4bpp_0.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Font_verdana_10_4bpp_0.cpp</locationURI>
@@ -690,6 +760,31 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_candarab_13_4bpp.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/Kerning_segoeui_15_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_segoeui_15_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Kerning_segoeui_20_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_segoeui_20_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Kerning_segoeuib_35_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_segoeuib_35_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Kerning_segoeuib_80_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_segoeuib_80_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Kerning_seguisb_22_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_seguisb_22_4bpp.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/Kerning_verdana_10_4bpp.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Kerning_verdana_10_4bpp.cpp</locationURI>
@@ -708,6 +803,31 @@
 			<name>Application/User/generated/Table_candarab_13_4bpp.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_candarab_13_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Table_segoeui_15_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_segoeui_15_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Table_segoeui_20_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_segoeui_20_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Table_segoeuib_35_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_segoeuib_35_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Table_segoeuib_80_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_segoeuib_80_4bpp.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/Table_seguisb_22_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/fonts/src/Table_seguisb_22_4bpp.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/Table_verdana_10_4bpp.cpp</name>
@@ -740,6 +860,21 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/AlerteSceneBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/AlerteSceneBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/BootSceneBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/BootSceneBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/DefautsSceneBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/DefautsSceneBase.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/DefectBarBase.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/DefectBarBase.cpp</locationURI>
@@ -748,6 +883,16 @@
 			<name>Application/User/generated/ProductTileBase.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/ProductTileBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/ProduitsSceneBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/ProduitsSceneBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/PulseSceneBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/gui_generated/src/containers/PulseSceneBase.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/panelDefectsBase.cpp</name>
@@ -775,9 +920,124 @@
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/SVGDatabase.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/image_alert_vignette.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_alert_vignette.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_bar_track_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_bar_track_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_bar_track_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_bar_track_night.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_bg_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_bg_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_bg_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_bg_night.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_card_glass_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_card_glass_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_card_glass_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_card_glass_night.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_chip_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_chip_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_chip_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_chip_night.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_dot_position_day_fill.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_dot_position_day_fill.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_dot_position_day_stroke.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_dot_position_day_stroke.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_dot_position_night_fill.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_dot_position_night_fill.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_dot_position_night_stroke.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_dot_position_night_stroke.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/image_empty_bg8HOR.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_empty_bg8HOR.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_glow_critical.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_glow_critical.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_glow_good.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_glow_good.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_glow_moderate.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_glow_moderate.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_glow_unknown.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_glow_unknown.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_shell_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_shell_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_gauge_shell_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_gauge_shell_night.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_icon_alert.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_icon_alert.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_logo_mark.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_logo_mark.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_ring_small_shell_day.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_ring_small_shell_day.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_ring_small_shell_night.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/TouchGFX/generated/images/src/image_ring_small_shell_night.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/LanguageGb.cpp</name>

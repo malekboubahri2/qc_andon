@@ -83,7 +83,7 @@
             "Name": "partsCount",
             "X": 41,
             "Y": 26,
-            "Width": 24,
+            "Width": 21,
             "Height": 32,
             "TextId": "__SingleUse_XXL7",
             "TextRotation": "0",
@@ -409,6 +409,429 @@
               "Blue": 255
             },
             "Alpha": 0,
+            "Fadeable": true
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "PulseScene",
+        "Width": 480,
+        "Height": 272,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "bg",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "bg_day.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "glow",
+            "X": 90,
+            "Y": -14,
+            "Width": 300,
+            "Height": 300,
+            "RelativeFilename": "gauge_glow_good.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "shell",
+            "X": 120,
+            "Y": 16,
+            "Width": 240,
+            "Height": 240,
+            "RelativeFilename": "gauge_shell_day.png"
+          },
+          {
+            "Type": "Circle",
+            "Name": "circle1",
+            "X": 200,
+            "Y": 121,
+            "Width": 80,
+            "Height": 80,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "CenterX": 40.0,
+            "CenterY": 40.0,
+            "Radius": 40.5,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "valueText",
+            "X": 84,
+            "Y": 78,
+            "Width": 313,
+            "Height": 81,
+            "TextId": "__SingleUse_3WB6",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "valueLabel",
+            "X": 210,
+            "Y": 178,
+            "Width": 60,
+            "Height": 19,
+            "TextId": "__SingleUse_1OF5",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "meta",
+            "X": 188,
+            "Y": 236,
+            "Width": 105,
+            "Height": 20,
+            "TextId": "__SingleUse_TKHT",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {},
+            "Wildcard2": {}
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "ProduitsScene",
+        "Width": 480,
+        "Height": 272,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "bg",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "bg_day.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "card",
+            "X": 24,
+            "Y": 58,
+            "Width": 432,
+            "Height": 156,
+            "RelativeFilename": "card_glass_day.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "name",
+            "X": 49,
+            "Y": 77,
+            "Width": 83,
+            "Height": 22,
+            "TextId": "__SingleUse_YQ5M",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "client",
+            "X": 375,
+            "Y": 84,
+            "Width": 55,
+            "Height": 15,
+            "TextId": "__SingleUse_QZ2L",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "valueBig",
+            "X": 50,
+            "Y": 128,
+            "Width": 137,
+            "Height": 35,
+            "TextId": "__SingleUse_RBE2",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Box",
+            "Name": "barFill",
+            "X": 146,
+            "Y": 145,
+            "Width": 285,
+            "Height": 11,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "Image",
+            "Name": "barTrack",
+            "X": 138,
+            "Y": 139,
+            "Width": 300,
+            "Height": 22,
+            "RelativeFilename": "bar_track_day.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "parts",
+            "X": 50,
+            "Y": 173,
+            "Width": 74,
+            "Height": 24,
+            "TextId": "__SingleUse_AL2M",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Image",
+            "Name": "dot1",
+            "X": 200,
+            "Y": 235,
+            "Width": 16,
+            "Height": 16,
+            "RelativeFilename": "dot_position_day_fill.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "dot2",
+            "X": 222,
+            "Y": 235,
+            "Width": 16,
+            "Height": 16,
+            "RelativeFilename": "dot_position_day_stroke.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "dot3",
+            "X": 244,
+            "Y": 235,
+            "Width": 16,
+            "Height": 16,
+            "RelativeFilename": "dot_position_day_fill.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "dot4",
+            "X": 265,
+            "Y": 235,
+            "Width": 16,
+            "Height": 16,
+            "RelativeFilename": "dot_position_day_fill.png"
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "DefautsScene",
+        "Width": 480,
+        "Height": 272,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "bg",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "bg_day.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "name",
+            "X": 199,
+            "Y": 37,
+            "Width": 83,
+            "Height": 22,
+            "TextId": "__SingleUse_6SLG",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "Image",
+            "Name": "ringShell",
+            "X": 174,
+            "Y": 70,
+            "Width": 132,
+            "Height": 132,
+            "RelativeFilename": "ring_small_shell_day.png"
+          },
+          {
+            "Type": "Circle",
+            "Name": "ringArc",
+            "X": 200,
+            "Y": 96,
+            "Width": 80,
+            "Height": 80,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "CenterX": 40.0,
+            "CenterY": 40.0,
+            "Radius": 40.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "ratioBig",
+            "X": 172,
+            "Y": 113,
+            "Width": 137,
+            "Height": 35,
+            "TextId": "__SingleUse_WPG1",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "occ",
+            "X": 203,
+            "Y": 212,
+            "Width": 74,
+            "Height": 24,
+            "TextId": "__SingleUse_1LZ1",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "runnerUps",
+            "X": 213,
+            "Y": 242,
+            "Width": 55,
+            "Height": 15,
+            "TextId": "__SingleUse_AHV0",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "AlerteScene",
+        "Width": 480,
+        "Height": 272,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "bg",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "bg_day.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "vignette",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "alert_vignette.png",
+            "Fadeable": true
+          },
+          {
+            "Type": "Image",
+            "Name": "icon",
+            "X": 204,
+            "Y": 17,
+            "Width": 72,
+            "Height": 72,
+            "RelativeFilename": "icon_alert.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "critLabel",
+            "X": 193,
+            "Y": 96,
+            "Width": 95,
+            "Height": 24,
+            "TextId": "__SingleUse_38D1",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "critName",
+            "X": 199,
+            "Y": 144,
+            "Width": 83,
+            "Height": 24,
+            "TextId": "__SingleUse_PSW8",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          },
+          {
+            "Type": "TextArea",
+            "Name": "critValue",
+            "X": 84,
+            "Y": 162,
+            "Width": 313,
+            "Height": 81,
+            "TextId": "__SingleUse_PQYH",
+            "TextRotation": "0",
+            "AutoSize": true,
+            "Wildcard1": {}
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "BootScene",
+        "Width": 480,
+        "Height": 272,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "bg",
+            "Width": 480,
+            "Height": 272,
+            "RelativeFilename": "bg_day.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "logo",
+            "X": 192,
+            "Y": 112,
+            "Width": 96,
+            "Height": 48,
+            "RelativeFilename": "logo_mark.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "connecting",
+            "X": 139,
+            "Y": 205,
+            "Width": 202,
+            "Height": 24,
+            "TextId": "__SingleUse_BFQI",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "Box",
+            "Name": "pulseDot",
+            "X": 136,
+            "Y": 235,
+            "Width": 209,
+            "Height": 6,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
             "Fadeable": true
           }
         ],

@@ -6,6 +6,51 @@
   <Texts>
     <TextGroup Id="Group1" />
     <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_BFQI" Alignment="Left" TypographyId="M">
+        <Translation Language="GB">Connexion au serveur…</Translation>
+      </Text>
+      <Text Id="__SingleUse_PQYH" Alignment="Center" TypographyId="XL">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_PSW8" Alignment="Center" TypographyId="T">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_38D1" Alignment="Left" TypographyId="T">
+        <Translation Language="GB">CRITIQUE</Translation>
+      </Text>
+      <Text Id="__SingleUse_AHV0" Alignment="Center" TypographyId="S">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_1LZ1" Alignment="Center" TypographyId="M">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WPG1" Alignment="Center" TypographyId="L">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_6SLG" Alignment="Center" TypographyId="T">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_AL2M" Alignment="Left" TypographyId="M">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_RBE2" Alignment="Left" TypographyId="L">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_QZ2L" Alignment="Right" TypographyId="S">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_YQ5M" Alignment="Left" TypographyId="T">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_TKHT" Alignment="Center" TypographyId="M">
+        <Translation Language="GB">&lt;value&gt; pièces · &lt;value&gt; NC</Translation>
+      </Text>
+      <Text Id="__SingleUse_1OF5" Alignment="Center" TypographyId="S">
+        <Translation Language="GB">TAUX NC</Translation>
+      </Text>
+      <Text Id="__SingleUse_3WB6" Alignment="Center" TypographyId="XL">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
       <Text Id="__SingleUse_NWQL" Alignment="Center" TypographyId="Typography1">
         <Translation Language="GB">Connexion au serveur…</Translation>
       </Text>
@@ -52,5 +97,10 @@
     <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Typography1" Font="candarab.ttf" Size="13" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="XL" Font="segoeuib.ttf" Size="80" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="L" Font="segoeuib.ttf" Size="35" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="T" Font="seguisb.ttf" Size="22" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="M" Font="segoeui.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="S" Font="segoeui.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
   </Typographies>
 </TextDatabase>

@@ -13,7 +13,7 @@ const uint32_t OFFLINE_TICKS = 60u * 30u;
 
 Model::Model()
     : modelListener(0),
-#ifdef SIMULATOR
+#ifdef ANDON_DEMO
       simCounter(0),
       simStep(0),
 #endif
@@ -46,7 +46,7 @@ void Model::submitLinkLost()
 
 void Model::tick()
 {
-#ifdef SIMULATOR
+#ifdef ANDON_DEMO
     simulateTick();
 #endif
 
@@ -113,7 +113,7 @@ void Model::recomputeSeverities()
     }
 }
 
-#ifdef SIMULATOR
+#ifdef ANDON_DEMO
 void Model::simulateTick()
 {
     // Hold on the boot overlay for ~2 s, then feed a fresh demo snapshot every

@@ -6,8 +6,9 @@
 
 namespace
 {
-// NC rate that fills the ring completely (percent x10). 25.0% here.
-const int32_t FULLSCALE_X10 = 250;
+// NC rate that fills the ring completely (percent x10). 100% -> the arc
+// coverage is proportional to the NC rate.
+const int32_t FULLSCALE_X10 = 1000;
 const char* const PLACEHOLDER = "\xE2\x80\x94"; // em dash
 
 uint16_t glowBitmap(Severity s)
@@ -41,6 +42,10 @@ void PulseScene::initialize()
     circle1.setLineWidth(18.0f);
     circle1.setArc(0, 0);
 
+    // Keep just the code-drawn arc — the shell/glow art isn't centred on it.
+    shell.setVisible(false);
+    glow.setVisible(false);
+
     valueText.setWildcard(valueBuf);
     meta.setWildcard1(metaBuf1);
     meta.setWildcard2(metaBuf2);
@@ -55,8 +60,9 @@ void PulseScene::renderValue(int rateX10)
     {
         rateX10 = 0;
     }
-    touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
+    touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d",
                                 (int)(rateX10 / 10), (int)(rateX10 % 10));
+    SceneUtil::appendPercent(valueBuf, 8);
     SceneUtil::centerH(valueText, 240);
 
     int32_t span = (int32_t)(((int64_t)360 * rateX10) / FULLSCALE_X10);

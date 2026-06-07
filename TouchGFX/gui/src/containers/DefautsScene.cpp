@@ -67,7 +67,8 @@ void DefautsScene::setBoard(const BoardSnapshot& s)
     touchgfx::Unicode::fromUTF8((const uint8_t*)top.label, nameBuf, 28);
     SceneUtil::centerH(name, 240);
 
-    touchgfx::Unicode::snprintf(ratioBuf, 8, "%d %%", (int)(top.ratioX10 / 10));
+    touchgfx::Unicode::snprintf(ratioBuf, 8, "%d", (int)(top.ratioX10 / 10));
+    SceneUtil::appendPercent(ratioBuf, 8);
     ratioBig.setColor(AndonColors::severityFg(sev));
     SceneUtil::centerH(ratioBig, 240);
 

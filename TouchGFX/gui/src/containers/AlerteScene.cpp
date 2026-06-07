@@ -58,8 +58,9 @@ void AlerteScene::setBoard(const BoardSnapshot& s)
 
     if (s.valid)
     {
-        touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
+        touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d",
                                     (int)(itemX10 / 10), (int)(itemX10 % 10));
+        SceneUtil::appendPercent(valueBuf, 8);
     }
     else
     {

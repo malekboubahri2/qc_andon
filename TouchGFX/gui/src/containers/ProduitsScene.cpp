@@ -102,8 +102,9 @@ void ProduitsScene::renderCurrent()
     touchgfx::Unicode::fromUTF8((const uint8_t*)"", clientBuf, 24);
     client.invalidate();
 
-    touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d %%",
+    touchgfx::Unicode::snprintf(valueBuf, 8, "%d.%d",
                                 (int)(p.ncRateX10 / 10), (int)(p.ncRateX10 % 10));
+    SceneUtil::appendPercent(valueBuf, 8);
     valueBig.setColor(AndonColors::severityFg(p.severity));
     SceneUtil::fitLeft(valueBig);
 

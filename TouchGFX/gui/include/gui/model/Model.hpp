@@ -4,6 +4,12 @@
 #include <stdint.h>
 #include <gui/common/BoardTypes.hpp>
 
+// Demo feed runs in the simulator automatically; build the target with
+// -DANDON_DEMO_FEED to also drive it on the board (UI test without the network).
+#if defined(SIMULATOR) || defined(ANDON_DEMO_FEED)
+#define ANDON_DEMO 1
+#endif
+
 class ModelListener;
 
 /**
@@ -42,7 +48,7 @@ protected:
 private:
     void recomputeSeverities();
     void setState(ScreenState s);
-#ifdef SIMULATOR
+#ifdef ANDON_DEMO
     void simulateTick();
     uint32_t simCounter;
     uint32_t simStep;

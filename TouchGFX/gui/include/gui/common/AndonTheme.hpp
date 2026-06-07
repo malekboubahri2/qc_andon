@@ -19,7 +19,7 @@ enum class AndonTheme
 };
 
 #ifndef ANDON_THEME_DEFAULT
-#define ANDON_THEME_DEFAULT AndonTheme::Night
+#define ANDON_THEME_DEFAULT AndonTheme::Day
 #endif
 
 namespace Theme

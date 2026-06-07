@@ -1,42 +1,90 @@
 #include <gui/screen1_screen/Screen1View.hpp>
 #include <gui/common/AndonColors.hpp>
+#include <gui/common/AndonTheme.hpp>
+#include <images/BitmapDatabase.hpp>
+#include <touchgfx/canvas_widget_renderer/CanvasWidgetRenderer.hpp>
 
 namespace
 {
-const uint32_t TICKS_PER_SEC = 60u;
-const uint32_t ROTATE_TICKS  = 8u * TICKS_PER_SEC;   // swap panels every ~8 s
-const char* const PLACEHOLDER = "\xE2\x80\x94";       // UTF-8 em dash "—"
+const uint32_t DWELL_PULSE    = 60u * 7u;
+const uint32_t DWELL_PRODUITS = 60u * 13u;   // sub-cycles ~4 products at ~3 s
+const uint32_t DWELL_DEFAUTS  = 60u * 7u;
+
+// Canvas buffer for all CanvasWidgetRenderer arcs (the gauges + the status dot).
+// Sized for the 240 px Pulse gauge; tune if a gauge renders clipped.
+uint8_t s_canvasBuffer[24576];
+
+touchgfx::colortype stateColor(ScreenState st)
+{
+    switch (st)
+    {
+    case ScreenState::Live:    return AndonColors::good();
+    case ScreenState::Stale:   return AndonColors::moderate();
+    case ScreenState::Offline: return AndonColors::critical();
+    default:                   return AndonColors::info();  // Boot / Connecting
+    }
+}
 }
 
 Screen1View::Screen1View()
-    : screenState(ScreenState::Boot),
-      showingProducts(true),
-      rotateCounter(0),
-      secondCounter(0),
-      clockSecAccum(0),
-      secondsSinceUpdate(0),
-      minutesOfDay(8u * 60u)   // 08:00 demo seed
 {
+}
+
+void Screen1View::hideRetiredWidgets()
+{
+    // The old single-screen layout still lives in the generated base; hide it.
+    screenBg.setVisible(false);
+    tauxNcLabel.setVisible(false);
+    tauxNcValue.setVisible(false);
+    connDot.setVisible(false);
+    updatedAgo.setVisible(false);
+    clock.setVisible(false);
+    partsCount.setVisible(false);
+    bodyArea.setVisible(false);        // hides panelProducts1 / panelDefects1
+    loadingOverlay.setVisible(false);  // hides loadingText / loadingPulse
+}
+
+void Screen1View::buildOverlay()
+{
+    overlayLogo.setBitmap(touchgfx::Bitmap(BITMAP_LOGO_MARK_ID));
+    overlayLogo.setXY(16, 12);
+    add(overlayLogo);
+
+    statusDot.setPosition(440, 2, 32, 32);
+    statusDot.setCenter(16.0f, 16.0f);
+    statusDot.setRadius(6.0f);
+    statusDot.setLineWidth(0);          // filled disc
+    statusDot.setArc(0, 360);
+    statusDotPainter.setColor(stateColor(ScreenState::Boot));
+    statusDot.setPainter(statusDotPainter);
+    add(statusDot);
 }
 
 void Screen1View::setupScreen()
 {
     Screen1ViewBase::setupScreen();
 
-    // The screen-level wildcard texts have no generated buffers — wire ours.
-    tauxNcValue.setWildcard(tauxNcBuf);
-    partsCount.setWildcard1(partsWc1Buf);
-    partsCount.setWildcard2(partsWc2Buf);
-    updatedAgo.setWildcard(updatedBuf);
-    clock.setWildcard(clockBuf);
+    // Bigger canvas buffer than the generated default (which was sized for the
+    // old tiny dot) so the scene gauges render fully.
+    touchgfx::CanvasWidgetRenderer::setupBuffer(s_canvasBuffer, sizeof(s_canvasBuffer));
 
-    applyStaticTheme();
-    showProducts(true);
+    hideRetiredWidgets();
 
-    // Neutral until the first snapshot arrives.
-    updateBoard(BoardSnapshot());
-    refreshClockAndAge();
-    setScreenState(ScreenState::Boot);
+    pulseScene.initialize();
+    produitsScene.initialize();
+    defautsScene.initialize();
+    alerteScene.initialize();
+    bootScene.initialize();
+
+    controller.init(this);
+    controller.setBootScene(&bootScene);
+    controller.addRotationScene(&pulseScene, DWELL_PULSE);
+    controller.addRotationScene(&produitsScene, DWELL_PRODUITS);
+    controller.addRotationScene(&defautsScene, DWELL_DEFAUTS);
+    controller.setAlertScene(&alerteScene);
+    controller.applyTheme();
+
+    buildOverlay();
 }
 
 void Screen1View::tearDownScreen()
@@ -44,116 +92,19 @@ void Screen1View::tearDownScreen()
     Screen1ViewBase::tearDownScreen();
 }
 
-void Screen1View::applyStaticTheme()
-{
-    tauxNcLabel.setColor(AndonColors::ink());
-    partsCount.setColor(AndonColors::inkMuted());
-    updatedAgo.setColor(AndonColors::inkMuted());
-    clock.setColor(AndonColors::inkMuted());
-    loadingText.setColor(AndonColors::ink());
-
-    tauxNcLabel.invalidate();
-    partsCount.invalidate();
-    updatedAgo.invalidate();
-    clock.invalidate();
-    loadingText.invalidate();
-}
-
-void Screen1View::showProducts(bool products)
-{
-    showingProducts = products;
-    panelProducts1.setVisible(products);
-    panelDefects1.setVisible(!products);
-    panelProducts1.invalidate();
-    panelDefects1.invalidate();
-}
-
 void Screen1View::updateBoard(const BoardSnapshot& s)
 {
-    if (s.valid)
-    {
-        touchgfx::Unicode::snprintf(tauxNcBuf, 8, "%d.%d %%",
-                                    (int)(s.ncRateX10 / 10), (int)(s.ncRateX10 % 10));
-        tauxNcValue.setColor(AndonColors::severityFg(s.globalSeverity));
-        touchgfx::Unicode::snprintf(partsWc1Buf, 8, "%d", (int)s.inspectedParts);
-        touchgfx::Unicode::snprintf(partsWc2Buf, 8, "%d", (int)s.ncParts);
-    }
-    else
-    {
-        touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, tauxNcBuf, 8);
-        tauxNcValue.setColor(AndonColors::unknown());
-        touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, partsWc1Buf, 8);
-        touchgfx::Unicode::fromUTF8((const uint8_t*)PLACEHOLDER, partsWc2Buf, 8);
-    }
-    tauxNcValue.resizeToCurrentText();
-    tauxNcValue.invalidate();
-    partsCount.invalidate();
-
-    panelProducts1.setProducts(s);
-    panelDefects1.setDefects(s);
-
-    secondsSinceUpdate = 0;
-    refreshClockAndAge();
+    controller.setBoard(s);
 }
 
 void Screen1View::setScreenState(ScreenState st)
 {
-    screenState = st;
-
-    const bool showOverlay = (st == ScreenState::Boot) || (st == ScreenState::Connecting);
-    loadingOverlay.setVisible(showOverlay);
-    loadingOverlay.invalidate();
-
-    touchgfx::colortype dot;
-    switch (st)
-    {
-    case ScreenState::Live:    dot = AndonColors::good();     break;
-    case ScreenState::Stale:   dot = AndonColors::moderate(); break;
-    case ScreenState::Offline: dot = AndonColors::critical(); break;
-    case ScreenState::Boot:    // fall through
-    case ScreenState::Connecting:
-    default:                   dot = AndonColors::info();     break;
-    }
-    connDotPainter.setColor(dot);
-    connDot.invalidate();
+    controller.setState(st);
+    statusDotPainter.setColor(stateColor(st));
+    statusDot.invalidate();
 }
 
 void Screen1View::handleTickEvent()
 {
-    // Rotate the body between products and defects only while data is on screen.
-    if (screenState == ScreenState::Live || screenState == ScreenState::Stale)
-    {
-        if (++rotateCounter >= ROTATE_TICKS)
-        {
-            rotateCounter = 0;
-            showProducts(!showingProducts);
-        }
-    }
-    else
-    {
-        rotateCounter = 0;
-    }
-
-    // Once-per-second housekeeping: freshness label + demo clock.
-    if (++secondCounter >= TICKS_PER_SEC)
-    {
-        secondCounter = 0;
-        secondsSinceUpdate++;
-        if (++clockSecAccum >= 60u)
-        {
-            clockSecAccum = 0;
-            minutesOfDay = (minutesOfDay + 1u) % (24u * 60u);
-        }
-        refreshClockAndAge();
-    }
-}
-
-void Screen1View::refreshClockAndAge()
-{
-    touchgfx::Unicode::snprintf(clockBuf, 8, "%02d:%02d",
-                                (int)(minutesOfDay / 60u), (int)(minutesOfDay % 60u));
-    clock.invalidate();
-
-    touchgfx::Unicode::snprintf(updatedBuf, 16, "MAJ %ds", (int)secondsSinceUpdate);
-    updatedAgo.invalidate();
+    controller.tick();
 }

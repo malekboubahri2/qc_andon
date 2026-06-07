@@ -29,7 +29,7 @@
                   ( ( level ) <= ESP01_LOG_LEVEL_ERROR ) ? APP_LOG_ERROR   \
                                                          : APP_LOG_INFO,   \
                   __VA_ARGS__ )
-#define ESP01_LOG_LEVEL         ESP01_LOG_LEVEL_INFO
+#define ESP01_LOG_LEVEL         ESP01_LOG_LEVEL_DEBUG
 
 /* 4. Cortex-M7 D-cache maintenance for the DMA RX buffer is auto-detected from
  *    __DCACHE_PRESENT. Force it on/off only if you know better, e.g. when the

@@ -5,6 +5,7 @@
 #include <touchgfx/containers/Container.hpp>
 #include <gui/common/BoardTypes.hpp>
 
+namespace touchgfx { class Box; }
 class SceneBehavior;
 
 /**
@@ -31,11 +32,16 @@ public:
     void addRotationScene(SceneBehavior* s, uint32_t dwellTicks);
     void setBootScene(SceneBehavior* s);
     void setAlertScene(SceneBehavior* s);
+    // Full-screen curtain the controller fades in/out to cross-scene transition.
+    void setCurtain(touchgfx::Box* c);
 
     void setBoard(const BoardSnapshot& s);
     void setState(ScreenState st);
     void applyTheme();
     void tick();
+
+    // Touch: jump to the next rotation scene and hold it 30 s before auto-resume.
+    void advanceManual();
 
 private:
     enum Mode { ModeBoot, ModeRotating, ModeAlert };
@@ -53,11 +59,13 @@ private:
     SceneBehavior* currentScene;
     SceneBehavior* incomingScene;
 
-    Mode     mode;
-    uint32_t dwellCounter;
-    bool     transitioning;
-    int      transTick;
-    bool     alertActive;
+    Mode           mode;
+    uint32_t       dwellCounter;
+    bool           transitioning;
+    int            transTick;
+    bool           alertActive;
+    bool           manualActive;   // current scene was touch-picked (30 s hold)
+    touchgfx::Box* curtain;        // transition curtain (owned by the host View)
 };
 
 #endif // ANDON_SCENE_CONTROLLER_HPP

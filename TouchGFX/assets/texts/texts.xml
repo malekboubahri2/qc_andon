@@ -97,10 +97,10 @@
     <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Typography1" Font="candarab.ttf" Size="13" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="XL" Font="segoeuib.ttf" Size="80" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="L" Font="segoeuib.ttf" Size="35" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="T" Font="seguisb.ttf" Size="22" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="M" Font="segoeui.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="S" Font="segoeui.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="XL" Font="segoeuib.ttf" Size="56" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0x30-0x39,0x41-0x5A,0x61-0x7A,0xC0-0xFF,0x152,0x153,0x20,0x25,0x28,0x29,0x2C,0x2E,0x2F,0x3A,0xB0,0xB7,0x2014" />
+    <Typography Id="L" Font="segoeuib.ttf" Size="30" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0x30-0x39,0x41-0x5A,0x61-0x7A,0xC0-0xFF,0x152,0x153,0x20,0x25,0x28,0x29,0x2C,0x2E,0x2F,0x3A,0xB0,0xB7,0x2014" />
+    <Typography Id="T" Font="seguisb.ttf" Size="22" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0x30-0x39,0x41-0x5A,0x61-0x7A,0xC0-0xFF,0x152,0x153,0x20,0x25,0x28,0x29,0x2C,0x2E,0x2F,0x3A,0xB0,0xB7,0x2014" />
+    <Typography Id="M" Font="segoeui.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0x30-0x39,0x41-0x5A,0x61-0x7A,0xC0-0xFF,0x152,0x153,0x20,0x25,0x28,0x29,0x2C,0x2E,0x2F,0x3A,0xB0,0xB7,0x2014" />
+    <Typography Id="S" Font="segoeui.ttf" Size="17" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0x30-0x39,0x41-0x5A,0x61-0x7A,0xC0-0xFF,0x152,0x153,0x20,0x25,0x28,0x29,0x2C,0x2E,0x2F,0x3A,0xB0,0xB7,0x2014" />
   </Typographies>
 </TextDatabase>

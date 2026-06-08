@@ -84,6 +84,17 @@ void Screen1View::setupScreen()
     add(defautsScene);
     add(alerteScene);
 
+    // Transition curtain: a full-screen background-colour box the controller
+    // fades in then out over each scene swap (no GPU → fade-through-background
+    // rather than cross-dissolve). It sits above the scenes but below the
+    // persistent overlay, so the logo + status dot stay visible through the fade.
+    transitionCurtain.setPosition(0, 0, 480, 272);
+    transitionCurtain.setColor(AndonColors::surface());
+    transitionCurtain.setAlpha(0);
+    transitionCurtain.setVisible(false);
+    add(transitionCurtain);
+    controller.setCurtain(&transitionCurtain);
+
     controller.setBootScene(&bootScene);
     controller.addRotationScene(&pulseScene, DWELL_PULSE);
     controller.addRotationScene(&produitsScene, DWELL_PRODUITS);
@@ -114,4 +125,15 @@ void Screen1View::setScreenState(ScreenState st)
 void Screen1View::handleTickEvent()
 {
     controller.tick();
+}
+
+void Screen1View::handleClickEvent(const touchgfx::ClickEvent& evt)
+{
+    // Forward first so any interactive widget still works, then treat any press
+    // on the board as "next scene" (the controller pins it for 30 s).
+    Screen1ViewBase::handleClickEvent(evt);
+    if (evt.getType() == touchgfx::ClickEvent::PRESSED)
+    {
+        controller.advanceManual();
+    }
 }

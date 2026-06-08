@@ -40,7 +40,7 @@
 
 /* ── Timing (ms) ────────────────────────────────────────────────────────────*/
 #ifndef KPI_POLL_MS
-#define KPI_POLL_MS           5000u
+#define KPI_POLL_MS           2000u   /* keep-alive socket makes 2 s cheap */
 #endif
 #ifndef KPI_RETRY_MS
 #define KPI_RETRY_MS          5000u

@@ -28,17 +28,16 @@ inline void fitLeft(touchgfx::TextArea& ta)
     ta.invalidate();
 }
 
-/** Append " %" to an already-formatted Unicode buffer, robustly (does not rely
- *  on Unicode::snprintf supporting "%%"). The font still needs the '%' glyph
- *  (0x25) in the typed text's wildcard range. */
+/** Append "%" (no leading space) to an already-formatted Unicode buffer,
+ *  robustly (does not rely on Unicode::snprintf supporting "%%"). The font still
+ *  needs the '%' glyph (0x25) in the typed text's wildcard range. */
 inline void appendPercent(touchgfx::Unicode::UnicodeChar* buf, uint16_t cap)
 {
     uint16_t n = touchgfx::Unicode::strlen(buf);
-    if ((uint16_t)(n + 2) < cap)
+    if ((uint16_t)(n + 1) < cap)
     {
-        buf[n]     = (touchgfx::Unicode::UnicodeChar)' ';
-        buf[n + 1] = (touchgfx::Unicode::UnicodeChar)'%';
-        buf[n + 2] = (touchgfx::Unicode::UnicodeChar)0;
+        buf[n]     = (touchgfx::Unicode::UnicodeChar)'%';
+        buf[n + 1] = (touchgfx::Unicode::UnicodeChar)0;
     }
 }
 }

@@ -66,8 +66,14 @@ void Error_Handler(void);
 #define RENDER_TIME_GPIO_Port GPIOH
 #define FRAME_RATE_Pin GPIO_PIN_9
 #define FRAME_RATE_GPIO_Port GPIOI
+#define GPIO0_Pin GPIO_PIN_6
+#define GPIO0_GPIO_Port GPIOC
 #define LED2_Pin GPIO_PIN_2
 #define LED2_GPIO_Port GPIOG
+#define GPIO2_Pin GPIO_PIN_8
+#define GPIO2_GPIO_Port GPIOF
+#define CH_PD_Pin GPIO_PIN_4
+#define CH_PD_GPIO_Port GPIOA
 #define TP_IRQ_Pin GPIO_PIN_2
 #define TP_IRQ_GPIO_Port GPIOH
 #define TP_IRQ_EXTI_IRQn EXTI2_IRQn
@@ -75,6 +81,8 @@ void Error_Handler(void);
 #define MCU_ACTIVE_GPIO_Port GPIOH
 #define LCD_BL_CTRL_Pin GPIO_PIN_1
 #define LCD_BL_CTRL_GPIO_Port GPIOA
+#define RST_Pin GPIO_PIN_8
+#define RST_GPIO_Port GPIOH
 #define LCD_ON_OFF_Pin GPIO_PIN_2
 #define LCD_ON_OFF_GPIO_Port GPIOA
 

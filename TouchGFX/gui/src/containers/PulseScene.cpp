@@ -9,6 +9,9 @@ namespace
 // NC rate that fills the ring completely (percent x10). 100% -> the arc
 // coverage is proportional to the NC rate.
 const int32_t FULLSCALE_X10 = 1000;
+// Where the arc begins. TouchGFX Circle angles: 0 = 12 o'clock, clockwise. The
+// fill starts at the left (9 o'clock = 270) and sweeps clockwise from there.
+const int START_ANGLE = 270;
 const char* const PLACEHOLDER = "\xE2\x80\x94"; // em dash
 
 uint16_t glowBitmap(Severity s)
@@ -40,7 +43,7 @@ void PulseScene::initialize()
     circle1.setCenter(120.0f, 120.0f);
     circle1.setRadius(96.0f);
     circle1.setLineWidth(18.0f);
-    circle1.setArc(0, 0);
+    circle1.setArc(START_ANGLE, START_ANGLE);
 
     // Keep just the code-drawn arc — the shell/glow art isn't centred on it.
     shell.setVisible(false);
@@ -67,7 +70,7 @@ void PulseScene::renderValue(int rateX10)
 
     int32_t span = (int32_t)(((int64_t)360 * rateX10) / FULLSCALE_X10);
     if (span > 360) { span = 360; }
-    circle1.setArc(0, (int)span);
+    circle1.setArc(START_ANGLE, START_ANGLE + (int)span);
     circle1.invalidate();
 }
 

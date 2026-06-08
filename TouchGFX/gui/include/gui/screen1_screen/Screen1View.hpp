@@ -13,8 +13,10 @@
 #include <gui/containers/BootScene.hpp>
 
 #include <touchgfx/widgets/Image.hpp>
+#include <touchgfx/widgets/Box.hpp>
 #include <touchgfx/widgets/canvas/Circle.hpp>
 #include <touchgfx/widgets/canvas/PainterRGB888.hpp>
+#include <touchgfx/events/ClickEvent.hpp>
 
 /**
  * Host for the multi-scene andon UI. Hides the retired single-screen widgets,
@@ -29,6 +31,7 @@ public:
     virtual void setupScreen();
     virtual void tearDownScreen();
     virtual void handleTickEvent();
+    virtual void handleClickEvent(const touchgfx::ClickEvent& evt);
 
     void updateBoard(const BoardSnapshot& s);
     void setScreenState(ScreenState st);
@@ -44,6 +47,7 @@ private:
     AlerteScene     alerteScene;
     BootScene       bootScene;
 
+    touchgfx::Box            transitionCurtain;   // fade-through-bg between scenes
     touchgfx::Image          overlayLogo;
     touchgfx::Circle         statusDot;
     touchgfx::PainterRGB888  statusDotPainter;

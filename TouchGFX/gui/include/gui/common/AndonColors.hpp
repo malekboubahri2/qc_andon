@@ -36,6 +36,10 @@ inline colortype inkMuted() { return Theme::isNight() ? Color::getColorFromRGB(0
 /** Neutral track / divider fill. */
 inline colortype track()    { return Theme::isNight() ? Color::getColorFromRGB(0x1B, 0x4A, 0x52)
                                                        : Color::getColorFromRGB(0xF5, 0xE8, 0xDC); }
+/** Scene background base colour (matches bg_day / bg_night art) — used for the
+ *  fade-through-background transition curtain. */
+inline colortype surface()  { return Theme::isNight() ? Color::getColorFromRGB(0x0E, 0x35, 0x3C)
+                                                       : Color::getColorFromRGB(0xFA, 0xEE, 0xE3); }
 
 // ── Severity foreground (value text, gauge arc, bar fill, dot) ───────────────
 inline colortype good()     { return Theme::isNight() ? Color::getColorFromRGB(0x3C, 0xB5, 0x84)

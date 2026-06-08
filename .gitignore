@@ -26,6 +26,12 @@ EWARM/*.custom_argvars
 STM32CubeIDE/.settings/
 STM32CubeIDE/Debug/
 STM32CubeIDE/Release/
+# Built/duplicate trees the CubeIDE target compiles. The kpi copies here hold the
+# real provisioned Wi-Fi/station credentials — NEVER commit them. The git source
+# of truth for net/log lives under Application/.
+STM32CubeIDE/net/
+STM32CubeIDE/log/
+STM32CubeIDE/Drivers/
 
 # Keil
 MDK-ARM/RTE/
